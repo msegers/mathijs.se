@@ -1,7 +1,7 @@
 +++
 title = 'The one-FPS microscope and our performance test suite'
 date = '2026-10-23'
-draft = true
+draft = false
 tags = ['performance', 'debugging']
 summary = 'Legacy, AngularJS, IE9, and an enterprise interpretation of performance testing.'
 +++
