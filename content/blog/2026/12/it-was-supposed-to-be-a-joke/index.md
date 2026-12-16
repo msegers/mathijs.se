@@ -4,7 +4,7 @@ date = '2026-12-16T09:32:07+01:00'
 draft = true
 tags = ['development', 'ramble']
 summary = 'I joked that we could add annotation tools to our viewer with a browser extension. We ended up using it in a clinical trial.'
-image = { src = 'image.jpg', thumb = 'thumb.jpg', alt = 'Close-up of a rock pigeon in profile.' }
+image = { src = 'image.jpg', thumb = 'thumb.jpg', alt = 'A pigeon faces a touchscreen showing a breast tissue image between blue and yellow buttons.' }
 +++
 
 ## What the doctors needed
@@ -14,11 +14,11 @@ image = { src = 'image.jpg', thumb = 'thumb.jpg', alt = 'Close-up of a rock pige
 - Doctors needed a quick way to mark potential mutations in the viewer. The study would compare the algorithm's accuracy with the doctors'.
 - The trial was supposed to start soon. Building the feature into the viewer meant development, verification and validation, and then rolling it out to doctors.
 
-![Close-up of a rock pigeon in profile.](image.jpg)
+![A pigeon faces a touchscreen showing a breast tissue image between blue and yellow buttons.](image.jpg)
 
 *Not the algorithm we were using, but hey, this looks cool too.*
 
-*[Pigeon portrait 4861](https://commons.wikimedia.org/wiki/File:Pigeon_portrait_4861.jpg) by [Dori](https://commons.wikimedia.org/wiki/User:Dori), via Wikimedia Commons, under [CC BY-SA 3.0 US](https://creativecommons.org/licenses/by-sa/3.0/us/). Resized for the post; resized and cropped for the thumbnail. Both versions use the same license.*
+*[The pigeons’ training environment](https://doi.org/10.1371/journal.pone.0141357.g001), Figure 1 from Levenson et al. (2015), PLOS ONE, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Resized for the post; resized and cropped for the thumbnail.*
 
 ## It was supposed to be a joke
 
@@ -28,8 +28,8 @@ image = { src = 'image.jpg', thumb = 'thumb.jpg', alt = 'Close-up of a rock pige
 
 ## Then mostly silence
 
-- We added the extension to our TFS pipelines so they could ship the ZIP. Then mostly silence. Apparently, they just used it in the trial, which I found a bit funny.
-- What do I actually remember about finding out it was in use? Keep that separate from what I don't know about the rollout.
+- I think I had to do some risk analysis. The gist, as I remember it, was basically “yeah, no risk.” I don't remember the exact wording.
+- We added the extension to our TFS pipelines so they could ship the ZIP. For months, nobody really talked about it, apart from the occasional question from my team. It got a few laughs, but it felt a bit awkward. Apparently, they'd been using it to annotate a bunch of data for the trial.
 
 ## Why it still felt strange
 
