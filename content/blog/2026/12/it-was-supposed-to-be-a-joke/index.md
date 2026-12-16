@@ -1,18 +1,19 @@
 +++
 title = 'It Was Supposed to Be a Joke'
 date = '2026-12-16T09:32:07+01:00'
-draft = true
+draft = false
 tags = ['development', 'ramble']
-summary = 'I joked that we could add annotation tools to our viewer with a browser extension. We ended up using it in a clinical trial.'
+summary = 'I joked that we could add annotation tools to our viewer with a browser extension. It ended up helping train the algorithm we used in a clinical trial.'
 image = { src = 'image.jpg', thumb = 'thumb.jpg', alt = 'A pigeon faces a touchscreen showing a breast tissue image between blue and yellow buttons.' }
 +++
 
-## What the doctors needed
+Just a bit less than a decade ago, I was working at a med tech company, the same one I mentioned in [The one-FPS microscope](/blog/2026/10/the-one-fps-microscope/).
+At the time, we were working on a suite for detecting malignant tissue in digitally scanned breast tissue slides. It was a serious topic, but sometimes things around the business were a bit strange.
+I mean, the picture in this post is from an entirely different study: pigeons can be trained to tell images of benign and malignant breast tissue apart. Very cool and on topic.
+Basically, my team was building the UI and the tools the pathologists would use, while another team developed the machine learning algorithm that would do the detection automatically.
 
-- Same company, same viewer as [The one-FPS microscope](/blog/2026/10/the-one-fps-microscope/).
-- We were working on a suite that used machine learning to detect possible cancer-related mutations. Another team worked on training the algorithm; we built the tools the doctors would use.
-- Doctors needed a quick way to mark potential mutations in the viewer. The study would compare the algorithm's accuracy with the doctors'.
-- The trial was supposed to start soon. Building the feature into the viewer meant development, verification and validation, and then rolling it out to doctors.
+As we got closer to our MVP, we needed to get a clinical trial done. Basically, whoever got there first could set the standard for tools that make suggestions to pathologists and potentially keep the competition away.
+There were a bunch of issues to tackle, including getting anonymized data (we built tooling for that too) and actually having the tools to run the trial.
 
 ![A pigeon faces a touchscreen showing a breast tissue image between blue and yellow buttons.](image.jpg)
 
@@ -20,18 +21,15 @@ image = { src = 'image.jpg', thumb = 'thumb.jpg', alt = 'A pigeon faces a touchs
 
 *[The pigeons’ training environment](https://doi.org/10.1371/journal.pone.0141357.g001), Figure 1 from Levenson et al. (2015), PLOS ONE, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Resized for the post; resized and cropped for the thumbnail.*
 
-## It was supposed to be a joke
+So the data was in place, but how would we mark it for training? We didn't have the right tooling hooked up to the system yet. And getting it built and merged meant going through the release cycle, which typically took months.
 
-- I was trying a few silly things with the viewer's Three.js library and realized a browser extension could add the annotation tools.
-- I joked about it to an architect or a manager, maybe both. Even after I said I was joking, they took it seriously enough to ask me to build it and see if it could work.
-- It took less than a day. If I remember anything about that conversation, this is where it goes: what did I expect them to say, and when did I realize they meant it?
+After this was brought up I tested a few things.
+I checked if we could access our Three.js library from outside and realized external code could theoretically provide the missing tools.
+I joked about it during a meeting with our manager or architect present, maybe both.
+Even after I said I was joking, they took it seriously enough to ask me to build it and see if it could work.
+So I thought, why not? I hacked together a browser extension in less than a day. It added a button to our toolbar and saved the data in our document storage. Without the extension installed, it looked like a regular annotation. With the extension installed, a tag identified it as a specific type of annotation. Done is done. I demoed it the next day. Since it was a separate tool, we did a minimal release cycle with its own risk analysis and its own pipeline in TFS.
 
-## Then mostly silence
+And then... nothing. At least, we didn't hear about it for a while. When the trial came up at a town hall, we asked about it and learned that pathologists had used the tool to mark areas of interest on the slides. Those annotations helped train the algorithm that was used in the trial. We never really talked about it again or heard much more about it.
 
-- I think I had to do some risk analysis. The gist, as I remember it, was basically “yeah, no risk.” I don't remember the exact wording.
-- We added the extension to our TFS pipelines so they could ship the ZIP. For months, nobody really talked about it, apart from the occasional question from my team. It got a few laughs, but it felt a bit awkward. Apparently, they'd been using it to annotate a bunch of data for the trial.
-
-## Why it still felt strange
-
-- I think the study got the result we wanted: roughly similar accuracy. Keep that tentative unless I can verify what the study actually found.
-- The decision to try it happened fast, and using a browser extension still felt like a hack. End on what it felt like to build something in less than a day to see if it would work and then find out it had become a trial tool.
+As I recall, the algorithm ended up with accuracy similar to the pathologists', which was the goal.
+The whole thing did feel weird. I joked about a potential solution, and within a week we'd released it as an internal tool. Then radio silence, and it turned out that little extension had helped get the algorithm ready for a clinical trial.
